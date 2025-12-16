@@ -13,6 +13,11 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  overflow: hidden;
+  height: 100vh;
+}
+
 a {
   font-weight: 500;
   color: #646cff;
@@ -25,9 +30,9 @@ a:hover {
 body {
   margin: 0;
   display: flex;
-  place-items: center;
+  place-items: flex-start center;
   min-width: 20rem;
-  min-height: 100vh;
+  height: inherit;
 }
 
 h1 {

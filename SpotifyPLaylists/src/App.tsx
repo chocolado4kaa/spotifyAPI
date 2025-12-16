@@ -1,25 +1,33 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
-import "./App.css";
-import { Login } from "./components/pages/login/Login";
-import { CallbackPage } from "./components/pages/CallbackPage/Callback";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {UserProfile} from "./components/pages/profile/Profile";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { CallbackPage } from "./components/pages/CallbackPage/Callback";
+import { Login } from "./components/pages/login/Login";
+import { UserProfile } from "./components/pages/profile/Profile";
+import { PrivateRoute, PublicOnlyRoute } from "./services/utils/router/guards";
+import { MainPage } from "./components/pages/root/Root";
+import "./App.css";
 
 const queryClient = new QueryClient();
 
-function App() {
+export const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter basename="/PlaylistGenerator/">
         <Routes>
-          <Route path="/" element={<Navigate to="/login" replace />} />
-          <Route path="/login" element={<Login />} />
+          
+          <Route element={<PrivateRoute />}>
+            <Route path="/" element={<MainPage />} />
+            <Route path="/playlist/:playlistId" element={<MainPage />} />
+            <Route path="/profile" element={<UserProfile />} />
+          </Route>
+
+          <Route element={<PublicOnlyRoute />}>
+            <Route path="/login" element={<Login />} />
+          </Route>
           <Route path="/callback" element={<CallbackPage />} />
-          <Route path="/profile" element={<UserProfile />} />
+
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>
   );
-}
-
-export default App;
+};
