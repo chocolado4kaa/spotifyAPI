@@ -9,6 +9,8 @@ export const SPOTIFY_CONFIG = {
     "user-read-email", 
     "user-library-read",
     "playlist-modify-public",
-    "playlist-modify-private"
+    "playlist-modify-private",
+    "playlist-read-private",
+    "playlist-read-collaborative",
   ].join(" "), 
 };
