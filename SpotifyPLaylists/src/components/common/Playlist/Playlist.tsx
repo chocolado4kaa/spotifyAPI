@@ -1,10 +1,16 @@
+import { useNavigate } from "react-router-dom";
 import styles from "./playlist.module.scss";
 import type { SpotifyPlaylist } from "../../../shared/interfaces/spotify";
 
 export const Playlist = (playlist: SpotifyPlaylist) => {
+  const navigate = useNavigate();
+
+  const goToPlaylist = () => {
+    navigate(`/playlist/${playlist.id}`);
+  };
 
   return (
-    <div className={styles.playlist}>
+    <div className={styles.playlist} onClick={goToPlaylist}>
       <div className={styles.playlistImg}>
         <img src={playlist.images[0]?.url} alt={playlist.name} />
       </div>
