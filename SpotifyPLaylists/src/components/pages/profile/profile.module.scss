@@ -1,0 +1,30 @@
+.profile {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  .profileContainer {
+    max-width: 50rem;
+    width: max-content;
+    margin: auto;
+    .user {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      margin: 0 0 2rem;
+      padding: 2rem;
+      border: 1px solid #159957;
+      border-radius: 1rem;
+      img {
+        width: 15rem;
+        height: 15rem;
+        border-radius: 50%;
+      }
+      .userInfo {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+    }
+  }
+}
