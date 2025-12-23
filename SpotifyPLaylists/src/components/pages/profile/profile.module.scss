@@ -26,5 +26,9 @@
         align-items: flex-start;
       }
     }
+    .buttonContainer{
+      display: flex;
+      gap: 0.25rem;
+    }
   }
 }

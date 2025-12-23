@@ -1,4 +1,4 @@
-import type { SpotifyPlaylist } from "./SpotifyTracks";
+import type { SpotifyPlaylist } from "./spotify";
 
 export interface AuthState {
   token: string | null;

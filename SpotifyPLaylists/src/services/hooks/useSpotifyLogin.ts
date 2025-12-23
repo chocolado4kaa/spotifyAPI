@@ -7,7 +7,7 @@ export const useSpotifyLogin = () => {
     const codeVerifier = generateRandomString(64);
     const codeChallenge = await generateCodeChallenge(codeVerifier);
 
-    localStorage.setItem("code_verifier", codeVerifier);
+    sessionStorage.setItem("code_verifier", codeVerifier);
 
     const params = new URLSearchParams({
       response_type: "code",

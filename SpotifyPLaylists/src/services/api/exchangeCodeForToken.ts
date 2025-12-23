@@ -5,7 +5,7 @@ import type { SpotifyTokenResponse } from "../../shared/interfaces/SpotifyTokenR
 export const exchangeCodeForToken = async (
   code: string
 ): Promise<SpotifyTokenResponse> => {
-  const codeVerifier = localStorage.getItem("code_verifier");
+  const codeVerifier = sessionStorage.getItem("code_verifier");
 
   if (!codeVerifier) {
     throw new Error("Code verifier not found");

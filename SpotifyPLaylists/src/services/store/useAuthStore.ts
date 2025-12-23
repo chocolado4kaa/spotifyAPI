@@ -7,13 +7,18 @@ export const useAuthStore = create<AuthState>()(
     (set) => ({
       token: null,
       setToken: (token) => set({ token }),
-      logout: () => set({ token: null, selectedPlaylist: null }),
 
       selectedPlaylist: null,
       setSelectedPlaylist: (playlist) => set({ selectedPlaylist: playlist }),
+
+      logout: () => set({ token: null, selectedPlaylist: null }),
+
     }),
     {
       name: "spotify-storage",
+      partialize: (state) => ({
+        token: state.token,
+      }),
     }
   )
 );

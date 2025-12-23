@@ -1,17 +1,9 @@
-.loginbutton {
+.loginPage {
+  height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  width: 20rem;
-  height: 4rem;
-  border-width: 0px;
-  border-radius: 2rem;
-  background: linear-gradient(180deg, #159957 0%, #155799 100%);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  &:hover{
-    transform: scale(0.99);
-    opacity: 0.9;
+  align-items: center;
+  .loginbutton {
+    flex-direction: column;
   }
 }

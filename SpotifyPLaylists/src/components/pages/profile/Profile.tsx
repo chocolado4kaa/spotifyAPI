@@ -3,11 +3,20 @@ import { Button } from "../../common/Button/Button";
 import { useNavigate } from "react-router";
 import { useSpotifyQuery } from "../../../services/hooks/useSpotifyQuery";
 import type { SpotifyUser } from "../../../shared/interfaces/spotify";
+import { useAuthStore } from "../../../services/store/useAuthStore";
 
 export const UserProfile = () => {
   const navigate = useNavigate();
   const { data: user } = useSpotifyQuery<SpotifyUser>("me", "userProfile");
+  const clearToken = useAuthStore((state) => state.logout);
+
   if (!user) return null;
+
+  const logOut = () => {
+    sessionStorage.removeItem("code_verifier");
+    clearToken();
+    navigate("/login");
+  };
 
   const imageUrl =
     user.images && user.images.length > 0 ? user.images[0].url : undefined;
@@ -24,7 +33,10 @@ export const UserProfile = () => {
             <p>Plan: {user.product}</p>
           </div>
         </div>
-        <Button onClick={() => navigate("/")}>go to main</Button>
+        <div className={styles.buttonContainer}>
+          <Button onClick={() => navigate("/")}>go to main</Button>
+          <Button onClick={() => logOut()}>log out</Button>
+        </div>
       </div>
     </div>
   );
