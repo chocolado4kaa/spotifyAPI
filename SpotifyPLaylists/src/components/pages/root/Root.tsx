@@ -6,6 +6,7 @@ import { Playlist } from "../../common/Playlist/Playlist";
 import { PlaylistTracks } from "../../common/PlaylistTracks/PlaylistTracks";
 import styles from "./root.module.scss";
 import type { SpotifyPlaylistsResponse } from "../../../shared/interfaces/spotify";
+import { Description } from "../../common/Description/Description";
 
 export const MainPage = () => {
   const { playlistId } = useParams<{ playlistId?: string }>();
@@ -32,7 +33,7 @@ export const MainPage = () => {
           </div>
 
           <div className={styles.guide}>
-            {playlistId ? <PlaylistTracks playlistId={playlistId} /> : null}
+            {playlistId ? <PlaylistTracks playlistId={playlistId} /> : <Description />}
           </div>
         </div>
       </div>

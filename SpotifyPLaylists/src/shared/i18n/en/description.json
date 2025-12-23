@@ -1,0 +1,36 @@
+{
+  "hero": {
+    "title": "Welcome to Spotify Playlist Generator",
+    "text": "Build playlists that actually sound like you. No random mixes — only music that fits your taste, mood, and vibe.",
+    "cta": "Generate your playlist"
+  },
+
+  "why": {
+    "title": "Why use Playlist Generator?",
+    "p1": "Your Spotify library already knows you well — your favorite artists, the genres you return to, the tracks you replay again and again.",
+    "p2": "Playlist Generator turns that data into something new, without losing your personal sound."
+  },
+
+  "how": {
+  "title": "How it works",
+  "steps": [
+    "Choose your sources — playlists, liked songs, artists, or genres.",
+    "Adjust the vibe — chill, energetic, dark, happy, or experimental.",
+    "Generate a brand new playlist, ready to listen or save to Spotify."
+  ]
+},
+
+  "merge": {
+    "title": "Mix playlists into something new",
+    "text": "Combine multiple playlists into one powerful mix. Perfect for merging moods, genres, or different music phases of your life.",
+    "a": "Playlist A",
+    "b": "Playlist B",
+    "result": "Your New Playlist"
+  },
+
+  "final": {
+    "title": "Ready to discover your next favorite playlist?",
+    "text": "One click is enough to turn your music taste into something fresh.",
+    "cta": "Start generating"
+  }
+}
