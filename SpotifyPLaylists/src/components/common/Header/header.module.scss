@@ -1,0 +1,24 @@
+.header {
+  width: 100%;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  vertical-align: middle;
+  h1 {
+    margin: 0;
+  }
+  .nav {
+    display: flex;
+    gap: 1rem;
+    .link {
+      color: #fff;
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

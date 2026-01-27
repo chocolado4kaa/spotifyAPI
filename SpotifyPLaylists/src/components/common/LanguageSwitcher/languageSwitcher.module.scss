@@ -1,0 +1,23 @@
+.switcher {
+  display: flex;
+  gap: 0.4rem;
+  margin-right: 0.5rem;
+}
+
+.lang {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-weight: 500;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.active {
+  color: #1ed760;
+}
